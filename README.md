@@ -140,8 +140,8 @@ Verifies `54/54` scenarios (`100%` pass rate, `100%` emergency red-flag recall, 
 
 ---
 Main Contributors:
-1. TEAM MEMBER 1
-2. TEAM MEMBER 2
+1. Team Leader - Shaik Mohammad Kalim Akmal
+2. tema memn
 3. Sulav Shah
 4. Hardik Yash Raj
 
