@@ -170,17 +170,9 @@ WebHealth/
 │       ├── browser-agent.js / safety.js     # Chrome CDP automation & confirmation safety layer
 │       ├── providers.js / planner.js        # Groq / Gemini / OpenRouter multi-provider adapters
 │       └── storage.js / theme-init.js       # Local-only API key persistence & System theme defaults
-└── server/                                  # Zero-dependency Node.js 20+ Hospital Operations Server
-    ├── index.mjs                            # HTTP API, SSE streams (hospital + hospital_audio) & static UI
-    ├── hospital-store.mjs                   # Persistent state merger, RBAC auth & audit trail
-    ├── insights-store.mjs                   # Telemetry aggregator
-    ├── portal.html                          # Live synced Hospital HMS portal for browser automation
-    ├── .env.example                         # Safe environment template (copy to server/.env)
-    └── README.md                            # Server-specific setup & API overview
-```
+└── server/
 
----
+## Architecture & Modules (Auto-Indexed)
 
-## Documentation & Deep Dive
-- See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the Mermaid sequence/component breakdown, deterministic-vs-AI boundary table, real-time latency targets, and production hardening roadmap.
-- See [server/README.md](server/README.md) for backend routes, environment variables, and RBAC details.
+- **Manifests:** extension/manifest.json, server/package.json
+- **Key Files:** `.github/workflows/webpilot-readme.yml`, `LICENSE`, `README.md`, `asset/Hi.png`, `asset/New logo.png`, `asset/WebPilot AI Glassmorphism Assistant.png`, `asset/WebPilot Health Staff Dashboard.png`, `asset/darkvoice.png`, `asset/gradientcircle.png`, `asset/lighgtvoice.png`, `asset/logo.png`, `asset/webpilot-health-architecture.png`
