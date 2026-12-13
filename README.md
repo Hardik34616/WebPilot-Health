@@ -173,6 +173,3 @@ WebHealth/
 └── server/
 
 ## Architecture & Modules (Auto-Indexed)
-
-- **Manifests:** extension/manifest.json, server/package.json
-- **Key Files:** `.github/workflows/webpilot-readme.yml`, `LICENSE`, `README.md`, `asset/Hi.png`, `asset/New logo.png`, `asset/WebPilot AI Glassmorphism Assistant.png`, `asset/WebPilot Health Staff Dashboard.png`, `asset/darkvoice.png`, `asset/gradientcircle.png`, `asset/lighgtvoice.png`, `asset/logo.png`, `asset/webpilot-health-architecture.png`
