@@ -173,3 +173,9 @@ WebHealth/
 └── server/
 
 ## Architecture & Modules (Auto-Indexed)
+
+## Main Contributors:
+1. TEAM MEMBER 1
+2. TEAM MEMBER 2
+3. TEAM MEMBER 3
+4. Hardik Yash Raj
