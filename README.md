@@ -142,7 +142,7 @@ Verifies `54/54` scenarios (`100%` pass rate, `100%` emergency red-flag recall, 
 Main Contributors:
 1. TEAM MEMBER 1
 2. TEAM MEMBER 2
-3. TEAM MEMBER 3
+3. Sulav Shah
 4. Hardik Yash Raj
 
 ## Repository Structure
