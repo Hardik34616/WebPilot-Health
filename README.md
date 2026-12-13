@@ -33,7 +33,7 @@ WebPilot Health transforms a Chrome Extension into a voice-first hospital recept
 
 ---
 
-## What's Inside & Key Features
+## What's Inside And Key Features
 
 ### 1. Patient Chrome Extension (`extension/`)
 - **Natural Multilingual Voice (`extension/sidepanel/voice.js`)**:
@@ -70,7 +70,7 @@ WebPilot Health transforms a Chrome Extension into a voice-first hospital recept
 
 ---
 
-## Complete Setup & Running Guide
+## Complete Setup And Running Guide
 
 ### Prerequisites
 - **Node.js 20+** (`node --version`)
