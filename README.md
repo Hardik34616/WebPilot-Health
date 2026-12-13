@@ -15,7 +15,7 @@ WebPilot Health transforms a Chrome Extension into a voice-first hospital recept
 > Voice-first **Reception**, live-extracted **Patient** profile & 7-stage journey, **Appointments** & OPD queue, and local **Settings** (with **System** theme default and zero hardcoded API keys).
 
 <div align="center">
-  <img src="asset/WebPilot%20AI%20Glassmorphism%20Assistant.png" alt="WebPilot Health Chrome Extension Interface" width="420" />
+  <img src="asset/extension.png" alt="WebPilot Health Chrome Extension Interface" width="420" />
 </div>
 
 ### Staff Desk Command Center (`/supervisor/`)
@@ -146,7 +146,7 @@ Verifies `54/54` scenarios (`100%` pass rate, `100%` emergency red-flag recall, 
 WebHealth/
 ├── asset/                                   # Logos, UI showcases, and architecture diagram
 │   ├── Hi.png                               # Staff Desk Command Center showcase
-│   ├── WebPilot AI Glassmorphism Assistant.png  # Extension interface showcase
+│   ├── extension.png                        # Extension interface showcase
 │   ├── webpilot-health-architecture.png     # End-to-end architecture illustration
 │   ├── New logo.png / logo.png              # Brand artwork & voice state assets
 │   └── ...
