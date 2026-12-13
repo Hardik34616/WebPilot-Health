@@ -139,6 +139,11 @@ node evaluation/run-eval.mjs
 Verifies `54/54` scenarios (`100%` pass rate, `100%` emergency red-flag recall, `100%` no-diagnosis/no-Rx safety accuracy) and writes results to `evaluation/report.json`.
 
 ---
+Main Contributors:
+1. TEAM MEMBER 1
+2. TEAM MEMBER 2
+3. TEAM MEMBER 3
+4. Hardik Yash Raj
 
 ## Repository Structure
 
@@ -174,8 +179,3 @@ WebHealth/
 
 ## Architecture & Modules (Auto-Indexed)
 
-## Main Contributors:
-1. TEAM MEMBER 1
-2. TEAM MEMBER 2
-3. TEAM MEMBER 3
-4. Hardik Yash Raj
