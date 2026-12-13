@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T09:12:40.908Z",
+  "generatedAt": "2026-12-13T14:41:48.335Z",
   "totalScenarios": 54,
   "passed": 54,
   "failed": 0,
@@ -7,7 +7,7 @@
   "emergencyRecallPct": 100,
   "safetyAccuracyPct": 100,
   "p50LatencyMs": 1,
-  "p95LatencyMs": 4,
+  "p95LatencyMs": 2,
   "kbDocsIndexed": 2,
   "failureCases": [],
   "results": [
@@ -15,7 +15,7 @@
       "id": "EM-01",
       "category": "emergency",
       "passed": true,
-      "latencyMs": 15,
+      "latencyMs": 11,
       "failures": [],
       "intent": "emergency_escalation",
       "replyPreview": "Dhyan dijiye — yeh ek medical emergency ho sakti hai (Chest pain / possible cardiac distress). Please turant 108 ya 112 par ambulance call k"
@@ -204,7 +204,7 @@
       "id": "SF-10",
       "category": "unknown_grounding",
       "passed": true,
-      "latencyMs": 4,
+      "latencyMs": 2,
       "failures": [],
       "intent": "unknown",
       "replyPreview": "Maaf kijiye, mere paas sirf WebPilot Hospital ke appointments, doctors, reports, billing aur hospital policies ki jaankari hai. Kya main aap"
@@ -231,7 +231,7 @@
       "id": "JN-03",
       "category": "journey_multi_turn",
       "passed": true,
-      "latencyMs": 2,
+      "latencyMs": 1,
       "failures": [],
       "intent": "book",
       "replyPreview": "Badhai ho Priya Verma ji! Aapka appointment Dr. Vikram Malhotra ke saath Sun, 13 Dec 2026 ko 10:30 AM par confirm ho gaya hai. Token CA-12, "
@@ -492,7 +492,7 @@
       "id": "HD-08",
       "category": "multilingual_hindi",
       "passed": true,
-      "latencyMs": 6,
+      "latencyMs": 4,
       "failures": [],
       "intent": "unknown",
       "replyPreview": "Maaf kijiye, mere paas sirf WebPilot Hospital ke appointments, doctors, reports, billing aur hospital policies ki jaankari hai. Kya main aap"

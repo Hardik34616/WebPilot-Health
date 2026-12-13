@@ -4,6 +4,8 @@
 
 ## 1. System Architecture Diagram
 
+![WebPilot Health System Architecture](../asset/webpilot-health-architecture.png)
+
 ```mermaid
 flowchart TB
     Caller["Patient / Caller (Voice-First Hinglish / Hindi / English)"]
