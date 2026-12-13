@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebPilot Health — Staff Desk</title>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="theme-init.js"></script>
+  <link rel="stylesheet" href="supervisor.css" />
+</head>
+<body>
+  <div class="command-app" id="appShell">
+    <!-- Full-Width Clinical Header -->
+    <header class="topbar">
+      <div class="topbar-brand">
+        <a href="#overview" class="brand-link" id="brandHomeLink">
+          <span class="medical-cross-mark" aria-hidden="true">
+            <svg viewBox="0 0 28 28" width="26" height="26" fill="none">
+              <rect x="10.5" y="2" width="7" height="24" rx="2.5" fill="url(#tealCrossGrad)" />
+              <rect x="2" y="10.5" width="24" height="7" rx="2.5" fill="url(#tealCrossGrad)" />
+              <defs>
+                <linearGradient id="tealCrossGrad" x1="2" y1="2" x2="26" y2="26">
+                  <stop offset="0%" stop-color="#14b8a6" />
+                  <stop offset="100%" stop-color="#0d5c63" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </span>
+          <span class="brand-title">WebPilot Health</span>
+          <span class="brand-sep" aria-hidden="true"></span>
+          <span class="brand-desk">Staff Desk</span>
+        </a>
+      </div>
+
+      <div class="search-wrap" id="globalSearchWrap">
+        <span class="search-ic" data-icon="search"></span>
+        <input id="globalSearch" type="search" placeholder="Search patients, appointments, calls, departments..." autocomplete="off" />
+        <kbd class="kbd-hint">⌘ K</kbd>
+        <div class="search-dropdown" id="globalSearchResults" hidden></div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="live-link-pill" id="liveSyncPill" title="Live connection with Chrome extension & hospital DB">
+          <span class="pulse-dot"></span>
+          <span id="liveSyncLabel">Live Sync</span>
+        </div>
+
+        <div class="clock-pill" title="Current local hospital time">
+          <span class="clock-ic" data-icon="calendar"></span>
+          <span id="liveClockText">—</span>
+        </div>
+
+        <button class="icon-tool-btn" id="themeToggleBtn" type="button" title="Toggle light / dark theme" aria-label="Toggle theme">
+          <span id="themeToggleIcon" data-icon="moon"></span>
+        </button>
+
+        <button class="icon-tool-btn bell-btn" id="notifBellBtn" type="button" title="Urgent Alerts">
+          <span data-icon="bell"></span>
+          <span class="bell-dot" id="notifDot"></span>
+        </button>
+
+        <div class="profile-wrap">
+          <button class="profile-btn" id="profileMenuBtn" type="button" aria-expanded="false">
+            <span class="profile-avatar">
+              <img src="assets/nurse-mascot.png" alt="" />
+            </span>
+            <span class="profile-meta">
+              <span class="profile-role" id="profileRoleLabel">Hospital Admin</span>
+              <span class="profile-sub" id="profileSubtitle">WebPilot Hospital</span>
+            </span>
+            <span class="profile-chev" data-icon="chevron-down"></span>
+          </button>
+
+          <div class="profile-menu" id="profileMenu" hidden>
+            <div class="pm-head">
+              <div class="pm-name" id="pmStaffName">Dr. Kavya Rao</div>
+              <div class="pm-email" id="pmStaffEmail">admin@webpilot.health</div>
+            </div>
+            <div class="pm-sync-row" id="pmSyncRow">
+              <span class="sync-indicator"></span>
+              <span id="systemStatusText">Live Sync Connected</span>
+            </div>
+            <div class="pm-perms" id="pmRoleTag">Role: Admin</div>
+            <button class="pm-item" id="pmGoSettings" type="button">
+              <span data-icon="shield"></span> Role Permissions &amp; Staff
+            </button>
+            <button class="pm-item" id="pmSwitchRole" type="button">
+              <span data-icon="refresh-cw"></span> Switch Staff Account
+            </button>
+            <button class="pm-item danger" id="pmSignOut" type="button">
+              <span data-icon="log-out"></span> Sign Out
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Workspace Shell: Sleek Icon Rail (Desktop) / Bottom Nav (Mobile) + Canvas -->
+    <div class="workspace-frame">
+      <aside class="icon-rail" id="sidebar">
+        <nav class="rail-nav" id="sidebarNav" aria-label="Staff Desk Navigation">
+          <button class="rail-item active" data-page="overview" type="button" title="Command Center Overview">
+            <span class="rail-ic" data-icon="home"></span>
+            <span class="rail-lbl">Overview</span>
+          </button>
+          <button class="rail-item" data-page="appointments" type="button" title="Appointments">
+            <span class="rail-ic" data-icon="calendar"></span>
+            <span class="rail-lbl">Visits</span>
+          </button>
+          <button class="rail-item" data-page="patients" type="button" title="Patients Directory">
+            <span class="rail-ic" data-icon="users"></span>
+            <span class="rail-lbl">Patients</span>
+          </button>
+          <button class="rail-item" data-page="calls" type="button" title="Live Calls & Interventions">
+            <span class="rail-ic" data-icon="phone-call"></span>
+            <span class="rail-lbl">Calls</span>
+            <span class="rail-badge" id="navCallsBadge" hidden>0</span>
+          </button>
+          <button class="rail-item" data-page="settings" type="button" title="Staff Settings & RBAC">
+            <span class="rail-ic" data-icon="settings"></span>
+            <span class="rail-lbl">Settings</span>
+          </button>
+        </nav>
+
+        <div class="rail-footer" title="WebPilot Health AI Receptionist Assistant">
+          <div class="rail-mascot-pill">
+            <img src="assets/nurse-mascot.png" alt="WebPilot Health" />
+          </div>
+        </div>
+      </aside>
+
+      <main class="content-scroll" id="mainContent">
+        <!-- View 1: Overview (Hospital Command Center) -->
+        <section class="page-view active" id="view-overview">
+          <!-- Hero Banner -->
+          <div class="hero-banner">
+            <div class="hero-copy">
+              <div class="hero-eyebrow">
+                <span class="pulse-dot"></span>
+                <span>Listening for Chrome Extension &amp; Portal Events</span>
+              </div>
+              <h1 class="hero-title">Hospital Command Center</h1>
+              <p class="hero-sub">A calm, real-time operations hub syncing appointments, live patient calls, escalations, and clinical check-ins directly with WebPilot Health.</p>
+              <div class="hero-actions">
+                <button class="btn-teal pressable" id="heroNewAptBtn" type="button">
+                  <span data-icon="calendar-plus"></span> New Appointment
+                </button>
+                <button class="btn-outline pressable" id="heroOpenCallsBtn" type="button">
+                  <span data-icon="phone-call"></span> Open Live Calls
+                </button>
+              </div>
+            </div>
+
+            <!-- Crisp Vector Hospital Building Artwork -->
+            <div class="hero-art" aria-hidden="true">
+              <svg viewBox="0 0 420 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="hospWall" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#ffffff" />
+                    <stop offset="100%" stop-color="#e3f1f0" />
+                  </linearGradient>
+                  <linearGradient id="hospGlass" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#7fd0d4" stop-opacity="0.72" />
+                    <stop offset="100%" stop-color="#3da2a7" stop-opacity="0.44" />
+                  </linearGradient>
+                </defs>
+                <ellipse cx="220" cy="158" rx="185" ry="12" fill="#cce8e7" opacity="0.6" />
+                <rect x="64" y="66" width="96" height="90" rx="7" fill="url(#hospWall)" stroke="#c7dfdf" />
+                <rect x="76" y="80" width="28" height="16" rx="2.5" fill="url(#hospGlass)" />
+                <rect x="112" y="80" width="28" height="16" rx="2.5" fill="url(#hospGlass)" />
+                <rect x="76" y="106" width="28" height="16" rx="2.5" fill="url(#hospGlass)" />
+                <rect x="112" y="106" width="28" height="16" rx="2.5" fill="url(#hospGlass)" />
+                <rect x="278" y="66" width="94" height="90" rx="7" fill="url(#hospWall)" stroke="#c7dfdf" />
+                <rect x="292" y="80" width="28" height="16" rx="2.5" fill="url(#hospGlass)" />
+                <rect x="328" y="80" width="28" height="16" rx="2.5" fill="url(#hospGlass)" />
+                <rect x="292" y="106" width="28" height="16" rx="2.5" fill="url(#hospGlass)" />
+                <rect x="328" y="106" width="28" height="16" rx="2.5" fill="url(#hospGlass)" />
+                <rect x="150" y="24" width="138" height="132" rx="9" fill="#ffffff" stroke="#b9d8d8" stroke-width="1.2" />
+                <rect x="150" y="24" width="138" height="14" rx="4" fill="#d9eeee" />
+                <rect x="213" y="42" width="12" height="34" rx="3" fill="#14b8a6" />
+                <rect x="202" y="53" width="34" height="12" rx="3" fill="#14b8a6" />
+                <rect x="166" y="86" width="30" height="22" rx="3" fill="url(#hospGlass)" />
+                <rect x="204" y="86" width="30" height="22" rx="3" fill="url(#hospGlass)" />
+                <rect x="242" y="86" width="30" height="22" rx="3" fill="url(#hospGlass)" />
+                <path d="M174 128 H264 L272 138 H166 Z" fill="#0d5c63" opacity="0.88" />
+                <rect x="196" y="138" width="46" height="18" rx="2" fill="#81c8cc" opacity="0.7" />
+                <circle cx="48" cy="140" r="16" fill="#5fb99c" opacity="0.86" />
+                <circle cx="34" cy="146" r="11" fill="#469d81" opacity="0.86" />
+                <circle cx="386" cy="140" r="17" fill="#5fb99c" opacity="0.86" />
+                <circle cx="400" cy="147" r="11" fill="#469d81" opacity="0.86" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Fluid Responsive Command Bento Grid -->
+          <div class="command-grid">
+            <div class="command-main">
+              <!-- Card 1: Today's Schedule -->
+              <section class="surface-card bento-card schedule-card" id="cardSchedule">
+                <div class="card-head">
+                  <div class="card-head-left">
+                    <span class="card-ic mint" data-icon="calendar"></span>
+                    <div>
+                      <h2 class="card-title">Today's Schedule</h2>
+                      <p class="card-sub">OPD visits synced from extension &amp; desk</p>
+                    </div>
+                  </div>
+                  <button class="chip-btn pressable" id="scheduleDateChip" type="button">Today</button>
+                </div>
+                <div class="card-body-fill" id="todayScheduleBody"></div>
+              </section>
+
+              <!-- Card 2: Live Patient Queue -->
+              <section class="surface-card bento-card queue-card" id="cardQueue">
+                <div class="card-head">
+                  <div class="card-head-left">
+                    <span class="card-ic mint" data-icon="users"></span>
+                    <div>
+                      <h2 class="card-title">Live Patient Queue</h2>
+                      <p class="card-sub">Active voice/chat requests &amp; wait queue</p>
+                    </div>
+                  </div>
+                  <select id="queueDeptFilter" class="clean-select" aria-label="Filter queue by department">
+                    <option value="">All Departments</option>
+                  </select>
+                </div>
+                <div class="card-body-fill" id="liveQueueBody"></div>
+              </section>
+
+              <!-- Card 3: Appointment Trends (Chart) -->
+              <section class="surface-card bento-card trends-card" id="cardTrends">
+                <div class="card-head">
+                  <div class="card-head-left">
+                    <span class="card-ic mint" data-icon="bar-chart"></span>
+                    <div>
+                      <h2 class="card-title">Appointment Trends</h2>
+                      <p class="card-sub" id="trendsSubtitle">Last 7 days activity</p>
+                    </div>
+                  </div>
+                  <div class="trends-controls">
+                    <span class="trend-badge" id="trendsDeltaBadge">No bookings yet</span>
+                    <select id="chartRangeSelect" class="clean-select" aria-label="Time granularity">
+                      <option value="daily">Daily</option>
+                      <option value="weekly">Weekly</option>
+                      <option value="monthly">Monthly</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="chart-stage" id="appointmentChartWrap">
+                  <div class="chart-svg-host" id="appointmentChartHost"></div>
+                  <div class="chart-tooltip" id="chartTooltip" hidden></div>
+                </div>
+              </section>
+
+              <!-- Card 4: Patient Journey Overview (Container-Query Responsive) -->
+              <section class="surface-card bento-card journey-card" id="cardJourney">
+                <div class="card-head">
+                  <div class="card-head-left">
+                    <span class="card-ic mint" data-icon="git-branch"></span>
+                    <div>
+                      <h2 class="card-title">Patient Journey Overview</h2>
+                      <p class="card-sub">Real-time funnel across all 6 care stages</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="journey-overview-body" id="overviewJourneyTrack"></div>
+              </section>
+            </div>
+
+            <!-- Right Telemetry & Clinic Floor Rail -->
+            <aside class="command-right">
+              <section class="surface-card floor-card" id="cardFloor">
+                <div class="card-head" style="margin-bottom:12px">
+                  <div class="card-head-left">
+                    <span class="card-ic teal" data-icon="layers"></span>
+                    <div>
+                      <h2 class="card-title">Floor &amp; Wing Status</h2>
+                      <p class="card-sub">Click a department to filter visits</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="floor-split">
+                  <div class="floor-map" aria-label="Hospital Wing Schematic">
+                    <div class="floor-corridor-v" aria-hidden="true"></div>
+                    <div class="floor-corridor-h" aria-hidden="true"></div>
+                    <button class="fm-room" data-wing-dept="Cardiology" type="button">Cardiology<span>Wing A · 302</span></button>
+                    <button class="fm-room" data-wing-dept="Orthopedics" type="button">Orthopedics<span>Wing A · 212</span></button>
+                    <button class="fm-room" data-wing-dept="General Medicine" type="button">General OPD<span>Room 204</span></button>
+                    <button class="fm-room" data-wing-dept="Pediatrics" type="button">Pediatrics<span>Wing B · 108</span></button>
+                    <div class="fm-lobby"><span data-icon="map-pin"></span> Central Lobby</div>
+                    <button class="fm-room" data-wing-dept="Dermatology" type="button">Dermatology<span>Wing B · 114</span></button>
+                    <button class="fm-room" data-wing-dept="OB-GYN" type="button">OB-GYN / ENT<span>Wing B · 104</span></button>
+                  </div>
+                  <div class="floor-stats" id="floorDeptList"></div>
+                </div>
+              </section>
+
+              <div class="rail-stats-stack">
+                <article class="surface-card rail-stat-card clickable pressable" id="statPatientsCard" role="button" tabindex="0">
+                  <div class="rs-left">
+                    <span class="rs-ic mint" data-icon="users"></span>
+                    <div>
+                      <div class="rs-title">Registered Patients</div>
+                      <div class="rs-sub">Verified &amp; intake profiles</div>
+                    </div>
+                  </div>
+                  <div class="rs-right">
+                    <span class="rs-pill mint" id="statPatientsVal">0</span>
+                    <span class="rs-chev" data-icon="chevron-right"></span>
+                  </div>
+                </article>
+
+                <article class="surface-card rail-stat-card clickable pressable" id="statCallsCard" role="button" tabindex="0">
+                  <div class="rs-left">
+                    <span class="rs-ic blue" data-icon="phone-call"></span>
+                    <div>
+                      <div class="rs-title">Live Calls</div>
+                      <div class="rs-sub">Active AI &amp; human handoffs</div>
+                    </div>
+                  </div>
+                  <div class="rs-right">
+                    <span class="rs-pill blue" id="statCallsVal">0</span>
+                    <span class="rs-chev" data-icon="chevron-right"></span>
+                  </div>
+                </article>
+
+                <article class="surface-card rail-stat-card clickable pressable" id="statAlertsCard" role="button" tabindex="0" title="Click to review urgent escalations and take over calls">
+                  <div class="rs-left">
+                    <span class="rs-ic coral" data-icon="alert-triangle"></span>
+                    <div>
+                      <div class="rs-title">Urgent Alerts</div>
+                      <div class="rs-sub">Emergency &amp; staff requests</div>
+                    </div>
+                  </div>
+                  <div class="rs-right">
+                    <span class="rs-pill coral" id="statAlertsVal">0</span>
+                    <span class="rs-chev" data-icon="chevron-right"></span>
+                  </div>
+                </article>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- View 2: Appointments -->
+        <section class="page-view" id="view-appointments" hidden>
+          <div class="page-head-row">
+            <div>
+              <h1 class="page-title">Appointments</h1>
+              <p class="page-sub">Manage all OPD visits synced bi-directionally with the Chrome extension.</p>
+            </div>
+            <button class="btn-teal pressable" id="newAppointmentBtn" type="button">
+              <span data-icon="plus"></span> New Appointment
+            </button>
+          </div>
+
+          <div class="surface-card panel-pad">
+            <div class="filter-bar">
+              <div class="pill-tabs" id="aptStatusFilters">
+                <button class="fpill active" data-status="all" type="button">All</button>
+                <button class="fpill" data-status="today" type="button">Today</button>
+                <button class="fpill" data-status="Confirmed" type="button">Confirmed</button>
+                <button class="fpill" data-status="Pending" type="button">Pending</button>
+                <button class="fpill" data-status="Checked-In" type="button">Checked-In</button>
+                <button class="fpill" data-status="Completed" type="button">Completed</button>
+                <button class="fpill" data-status="Cancelled" type="button">Cancelled</button>
+              </div>
+              <select id="aptDeptFilter" class="clean-select">
+                <option value="">All Departments</option>
+              </select>
+            </div>
+            <div id="appointmentsTableHost"></div>
+          </div>
+        </section>
+
+        <!-- View 3: Patients (with Audit History) -->
+        <section class="page-view" id="view-patients" hidden>
+          <div class="page-head-row">
+            <div>
+              <h1 class="page-title">Patients</h1>
+              <p class="page-sub">Registrations, verification, journey tracking, intake, and per-patient audit logs.</p>
+            </div>
+            <button class="btn-teal pressable" id="newPatientBtn" type="button">
+              <span data-icon="plus"></span> Register Patient
+            </button>
+          </div>
+
+          <div class="split-workspace">
+            <div class="surface-card list-pane">
+              <div class="pane-head">
+                <span class="pane-title">Directory (<span id="patCountBadge">0</span>)</span>
+                <select id="patStageFilter" class="clean-select small-select">
+                  <option value="">All Stages</option>
+                  <option value="registration">Registration</option>
+                  <option value="verification">Verification</option>
+                  <option value="pre_visit_intake">Pre-Visit Intake</option>
+                  <option value="appointment">Appointment</option>
+                  <option value="check_in">Check-In</option>
+                  <option value="consultation">Consultation</option>
+                  <option value="follow_up">Follow-Up</option>
+                </select>
+              </div>
+              <div class="entity-list" id="patientsDirectoryList"></div>
+            </div>
+
+            <div class="surface-card detail-pane" id="patientDetailPane"></div>
+          </div>
+        </section>
+
+        <!-- View 4: Live Calls -->
+        <section class="page-view" id="view-calls" hidden>
+          <div class="page-head-row">
+            <div>
+              <h1 class="page-title">Live Calls</h1>
+              <p class="page-sub">Inspect real-time extension conversations, tool traces, and intervene with human takeover.</p>
+            </div>
+            <div class="pill-tabs" id="callsFilterTabs">
+              <button class="fpill active" data-callfilter="all" type="button">All Calls</button>
+              <button class="fpill" data-callfilter="live" type="button">Active Only</button>
+              <button class="fpill" data-callfilter="escalated" type="button">Escalated</button>
+            </div>
+          </div>
+
+          <div class="split-workspace">
+            <div class="surface-card list-pane">
+              <div class="pane-head">
+                <span class="pane-title">Conversations (<span id="callsCountBadge">0</span>)</span>
+              </div>
+              <div class="entity-list" id="callsDirectoryList"></div>
+            </div>
+
+            <div class="surface-card detail-pane" id="callDetailPane"></div>
+          </div>
+        </section>
+
+        <!-- View 5: Settings -->
+        <section class="page-view" id="view-settings" hidden>
+          <div class="page-head-row">
+            <div>
+              <h1 class="page-title">Settings</h1>
+              <p class="page-sub">Role-based access control, staff accounts, live sync diagnostics, and theme.</p>
+            </div>
+          </div>
+
+          <div class="settings-grid" id="settingsGrid"></div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation Bar (Auto-shown <= 760px) -->
+    <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Mobile Navigation">
+      <button class="mbn-item active" data-page="overview" type="button">
+        <span data-icon="home"></span><span>Overview</span>
+      </button>
+      <button class="mbn-item" data-page="appointments" type="button">
+        <span data-icon="calendar"></span><span>Visits</span>
+      </button>
+      <button class="mbn-item" data-page="patients" type="button">
+        <span data-icon="users"></span><span>Patients</span>
+      </button>
+      <button class="mbn-item" data-page="calls" type="button">
+        <span data-icon="phone-call"></span><span>Calls</span>
+      </button>
+      <button class="mbn-item" data-page="settings" type="button">
+        <span data-icon="settings"></span><span>Settings</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Urgent Alerts / Booking Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal-panel surface-card" id="modalPanel" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <div class="modal-title-group">
+          <span class="card-ic coral" id="modalIconWrap"></span>
+          <div>
+            <h3 class="modal-title" id="modalTitle">Urgent Alerts</h3>
+            <p class="modal-sub" id="modalSub">Review escalated callers and intervene directly.</p>
+          </div>
+        </div>
+        <button class="icon-close-btn" id="closeModalBtn" type="button" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Clean RBAC Staff Sign-In Modal -->
+  <div class="auth-backdrop" id="authOverlay" hidden>
+    <div class="auth-card surface-card">
+      <div class="auth-brand">
+        <img src="assets/logo.png" alt="WebPilot Health" class="auth-logo" />
+        <div>
+          <div class="auth-title">WebPilot Health <span class="teal-txt">Staff Desk</span></div>
+          <div class="auth-sub">Sign in with your hospital staff role for real-time operations.</div>
+        </div>
+      </div>
+
+      <form id="staffLoginForm" class="auth-form">
+        <label class="field-group">
+          <span>Staff Email</span>
+          <input id="loginEmail" type="email" value="admin@webpilot.health" required placeholder="name@webpilot.health" />
+        </label>
+        <label class="field-group">
+          <span>Password</span>
+          <input id="loginPassword" type="password" value="Admin@2026" required placeholder="Enter staff password" />
+        </label>
+        <div class="auth-error" id="loginError" hidden></div>
+        <button class="btn-teal full-btn pressable" type="submit">Sign In to Command Center</button>
+      </form>
+
+      <div class="auth-divider"><span>Quick Role Access (RBAC Demo)</span></div>
+      <div class="quick-roles">
+        <button class="role-chip-btn pressable" data-quick-role="admin" type="button">
+          <strong>Hospital Admin</strong>
+          <span>Full Ops &amp; Staff Control</span>
+        </button>
+        <button class="role-chip-btn pressable" data-quick-role="triage_nurse" type="button">
+          <strong>Triage Nurse</strong>
+          <span>Escalations &amp; Takeover</span>
+        </button>
+        <button class="role-chip-btn pressable" data-quick-role="receptionist" type="button">
+          <strong>Receptionist</strong>
+          <span>Appointments &amp; Patients</span>
+        </button>
+        <button class="role-chip-btn pressable" data-quick-role="auditor" type="button">
+          <strong>Compliance Auditor</strong>
+          <span>View-Only RBAC Test</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="human-alert-dock" id="humanAlertDock" aria-live="assertive"></div>
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script type="module" src="supervisor.js"></script>
+</body>
+</html>
